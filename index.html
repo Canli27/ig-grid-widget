@@ -446,7 +446,7 @@ async function connect() {
 }
 
 async function fetchPosts(token, dbid) {
-  const url  = `https://api.notion.com/v1/databases/${dbid}/query`;
+  const url  = `https://notion-proxy.ver-sredlova.workers.dev/v1/databases/${dbid}/query`;
   const opts = {
     method: 'POST',
     headers: {
@@ -457,14 +457,7 @@ async function fetchPosts(token, dbid) {
     body: JSON.stringify({ sorts: [{ property: 'Datum publikace', direction: 'ascending' }] })
   };
 
-  let res;
-  try {
-    res = await fetch(url, opts);
-  } catch {
-    // CORS fallback
-    const proxy = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url);
-    res = await fetch(proxy, opts);
-  }
+  let res = await fetch(url, opts);
 
   if (!res.ok) {
     const d = await res.json().catch(() => ({}));
